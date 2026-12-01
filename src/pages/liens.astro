@@ -1,0 +1,115 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const links = [
+  {
+    label: 'DÉCOUVRIR WILD BIKE',
+    detail: 'Club BMX & VTT freestyle',
+    href: '/',
+    icon: 'solar:compass-linear',
+  },
+  {
+    label: 'VOIR LES STAGES',
+    detail: 'Vacances, aventures et progression',
+    href: '/stages/',
+    icon: 'solar:calendar-linear',
+  },
+  {
+    label: 'ACCÉDER À LA BOUTIQUE',
+    detail: 'Équipement et cadeaux Wild Bike',
+    href: '/boutique/',
+    icon: 'solar:bag-4-linear',
+  },
+  {
+    label: 'REGARDER SUR YOUTUBE',
+    detail: 'Ride, défis et coulisses du club',
+    href: 'https://www.youtube.com/channel/UCNLsL6WKWZIBa3cOXzOJxoA',
+    icon: 'solar:play-circle-linear',
+    external: true,
+  },
+];
+---
+
+<Layout
+  title="Tous les liens Wild Bike | BMX & VTT freestyle"
+  description="Retrouvez le site, les stages, la boutique et la chaîne YouTube de Wild Bike."
+  image="/images/rider-wild-bike.jpg"
+  imageAlt="Rider Wild Bike sur son BMX"
+  noindex={true}
+>
+  <main id="main-content" class="relative min-h-screen overflow-hidden bg-black px-5 py-8 text-white sm:px-8">
+    <img
+      src="/images/rider-wild-bike.jpg"
+      alt=""
+      aria-hidden="true"
+      class="absolute inset-0 h-full w-full object-cover opacity-35"
+    />
+    <div class="absolute inset-0 bg-linear-to-b from-black/50 via-black/80 to-black"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(0,124,122,0.42),transparent_42%)]"></div>
+
+    <div class="relative mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-md flex-col justify-center">
+      <header class="mb-10 text-center">
+        <a href="/" class="inline-flex items-center gap-1" aria-label="Wild Bike, accueil">
+          <span class="font-display text-4xl tracking-tighter">Wild Bike</span>
+          <span class="mt-2 flex gap-[0.1rem]" aria-hidden="true">
+            <i class="h-2 w-2 bg-edit-teal"></i>
+            <i class="h-2 w-2 bg-edit-teal"></i>
+            <i class="h-2 w-2 bg-edit-teal"></i>
+            <i class="h-2 w-2 bg-edit-teal"></i>
+            <i class="h-2 w-2 bg-edit-teal"></i>
+          </span>
+        </a>
+        <p class="mt-3 font-display text-xs tracking-widest text-edit-teal">BMX · VTT · AVENTURE</p>
+        <h1 class="mt-6 font-display text-4xl leading-none tracking-tight sm:text-5xl">
+          RIDE. PROGRESSE.<br />GRANDIS.
+        </h1>
+        <p class="mx-auto mt-4 max-w-xs text-sm leading-relaxed text-white/70">
+          Tout Wild Bike au même endroit.
+        </p>
+      </header>
+
+      <nav aria-label="Liens Wild Bike" class="space-y-3">
+        {
+          links.map((link) => (
+            <a
+              href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener noreferrer' : undefined}
+              class="group flex items-center gap-4 border border-white/20 bg-black/55 px-5 py-4 shadow-xl backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-edit-teal hover:bg-edit-teal"
+            >
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center border border-white/20 bg-white/5 transition-colors duration-300 group-hover:border-white/40">
+                <iconify-icon icon={link.icon} width="22"></iconify-icon>
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block font-display text-base tracking-tight">{link.label}</span>
+                <span class="mt-0.5 block text-xs text-white/60 group-hover:text-white/80">{link.detail}</span>
+              </span>
+              <iconify-icon icon="solar:arrow-right-linear" width="20" aria-hidden="true"></iconify-icon>
+            </a>
+          ))
+        }
+      </nav>
+
+      <footer class="mt-10 flex items-center justify-center gap-5">
+        <a
+          href="https://www.instagram.com/wildbike83/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram Wild Bike"
+          class="text-white/60 transition-colors hover:text-edit-teal"
+        >
+          <iconify-icon icon="solar:camera-linear" width="22"></iconify-icon>
+        </a>
+        <a
+          href="https://www.facebook.com/wildbike83/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Facebook Wild Bike"
+          class="text-white/60 transition-colors hover:text-edit-teal"
+        >
+          <iconify-icon icon="solar:letter-linear" width="22"></iconify-icon>
+        </a>
+      </footer>
+    </div>
+  </main>
+</Layout>
