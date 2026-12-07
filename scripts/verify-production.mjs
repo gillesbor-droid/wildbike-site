@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const origin = 'https://wildbike.fr';
-const routes = ['/', '/club/', '/stages/', '/veloecole/', '/faq/', '/confidentialite/', '/app-stage/', '/retour-stage/'];
+const routes = ['/', '/club/', '/stages/', '/veloecole/', '/faq/', '/confidentialite/', '/app-stage/', '/retour-stage/', '/liens/'];
 const assets = new Set();
 const normalize = html => html.replace(/\r\n/g, '\n').replace(/charset="utf-8"/gi, 'charset="utf-8"');
 const revision = process.env.GITHUB_SHA || Date.now().toString();
@@ -20,7 +20,11 @@ for (const route of routes) {
   const response = await request(route);
   const actual = await response.text();
   const expected = await readFile(new URL(`../dist${route}index.html`, import.meta.url), 'utf8');
-  assert.equal(normalize(actual) === normalize(expected), true, `${route}: deployed HTML differs from build`);
+  assert.equal(
+    normalize(actual) === normalize(expected),
+    true,
+    `${route}: deployed HTML differs from build (WebADC cache: ${response.headers.get('x-lsadc-cache') || 'not reported'})`,
+  );
   for (const match of actual.matchAll(/(?:src|href)="(\/(?:_astro|images|fonts)\/[^"#]+|\/[^/"?]+\.js(?:\?[^"#]*)?)"/g)) {
     assets.add(match[1].replaceAll('&amp;', '&'));
   }
@@ -39,5 +43,11 @@ for (const route of routes) {
 }
 
 for (const asset of assets) await request(asset, { method: 'HEAD', cacheBust: true });
+const sitemap = await (await request('/sitemap.xml')).text();
+assert.equal(
+  normalize(sitemap),
+  normalize(await readFile(new URL('../dist/sitemap.xml', import.meta.url), 'utf8')),
+  'Deployed sitemap differs from build',
+);
 await request('/contact/');
-console.log(`OK ${assets.size} assets, boutique redirect and WordPress contact page`);
+console.log(`OK ${assets.size} assets, sitemap, boutique redirect and WordPress contact page`);

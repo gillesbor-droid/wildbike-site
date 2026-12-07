@@ -72,7 +72,8 @@ jobs:
           ssh "${REMOTE_USER}@${REMOTE_HOST}" \
             "cd /home/${REMOTE_USER}/public_html && \
              (wp plugin is-active litespeed-cache || wp plugin install litespeed-cache --activate) && \
-             wp litespeed-purge all"
+              wp litespeed-purge all"
+          node scripts/purge-o2switch-cache.mjs
 
       - name: Verify production
         run: npm run verify:production
