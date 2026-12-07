@@ -48,6 +48,12 @@ try {
   assert.equal(response.status, 200, `WebADC purge: HTTP ${response.status}`);
   assert.equal((await response.text()).trim(), 'purged', 'Unexpected WebADC purge response');
   console.log('OK WebADC static and WordPress cache purge requested');
+} catch (error) {
+  if (error.cause?.code !== 'ECONNRESET') throw error;
+  // WebADC can close the active TLS connection while processing the purge.
+  // This is not proof of success: the next workflow step must still compare
+  // every public page and the sitemap against the build, without cache busting.
+  console.warn('WebADC closed the connection; purge outcome must be confirmed by production verification');
 } finally {
   ssh(`rm -f -- '${remotePath}'`);
 }

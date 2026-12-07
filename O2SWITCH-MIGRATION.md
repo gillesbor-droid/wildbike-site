@@ -35,8 +35,10 @@ Le workflow `.github/workflows/deploy-o2switch.yml` déploie `dist/` à chaque p
 - Le jeton cPanel `github-actions-wildbike-deploy` expire le 4 novembre 2027 et devra être renouvelé avant cette date.
 - Les fichiers remplacés sont sauvegardés hors de la racine publique dans `/home/bogi5130/deploy-backups/<identifiant-exécution-GitHub>/`.
 - Les permissions publiées sont `0755` pour les dossiers et `0644` pour les fichiers ; les fichiers sont transférés avec `--delay-updates`.
-- Le workflow vérifie que l'extension WordPress LiteSpeed Cache est active, puis purge le cache de pages o2switch après chaque transfert.
-- `npm run verify:production` compare les huit URL publiques, sans paramètre anti-cache, au build puis vérifie leurs ressources, la redirection boutique, la CSP Stage Control et la page Contact WordPress.
+- Le workflow vérifie que l'extension WordPress LiteSpeed Cache est active et purge son cache. Il purge ensuite le cache statique WebADC via `scripts/purge-o2switch-cache.mjs` : la commande WordPress seule ne supprime pas les anciennes pages Astro.
+- Le script crée un point d'accès PHP temporaire, protégé par POST, un jeton aléatoire et une expiration à cinq minutes. La réponse `X-LiteSpeed-Purge: *` passe par le domaine public ; le fichier est retiré dans un bloc `finally`. Les secrets ne sont pas journalisés.
+- WebADC peut fermer la connexion TLS pendant la purge (`ECONNRESET`). Ce cas autorise uniquement la poursuite vers la vérification stricte ; il n'est pas considéré comme une preuve de réussite.
+- `npm run verify:production` compare les neuf URL publiques, dont `/liens/`, et le sitemap, sans paramètre anti-cache, au build puis vérifie leurs ressources, la redirection boutique, la CSP Stage Control et la page Contact WordPress. Toute divergence reste bloquante.
 
 ### Utilisation courante
 
