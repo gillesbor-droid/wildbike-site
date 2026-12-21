@@ -25,10 +25,10 @@ const steps = [
   },
   {
     num: '04',
-    title: 'ÉVÉNEMENTS & BOUTIQUE',
-    text: "Pour suivre les initiations, shows, animations, sorties et retrouver les textiles, accessoires et équipements Wild Bike.",
-    href: 'https://www.helloasso.com/associations/wild-bike/boutiques/boutique-wild-bike-2027',
-    label: 'Voir la boutique',
+    title: 'ANIMATIONS BMX & SHOW FREESTYLE',
+    text: 'Vous organisez une fête ou un festival dans le Var ? Découvrez nos initiations sur modules et nos shows BMX sur airbag.',
+    href: '/initiations/',
+    label: 'Découvrir les animations BMX',
   },
 ];
 ---
@@ -69,5 +69,20 @@ const steps = [
         ))
       }
     </div>
+    <a class="shop-link font-display" href="https://www.helloasso.com/associations/wild-bike/boutiques/boutique-wild-bike-2027">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 7h16l1 14H3L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>
+      Découvrir la boutique en ligne <span aria-hidden="true">→</span>
+    </a>
   </div>
 </section>
+<style>
+  #movement a[href="/initiations/"] { border-color: #65dfd7; }
+  #movement a:not(:hover) .text-edit-teal { color: #65dfd7; }
+  .shop-link {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 12px; margin-top: 32px; padding: 14px 22px;
+    background: #007c7a; color: white; font-size: 13px; letter-spacing: .075em;
+    transition: background .2s, color .2s;
+  }
+  .shop-link:hover, .shop-link:focus-visible { background: white; color: #004d4b; }
+</style>

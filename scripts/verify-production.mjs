@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const origin = 'https://wildbike.fr';
-const routes = ['/', '/club/', '/stages/', '/veloecole/', '/faq/', '/confidentialite/', '/app-stage/', '/retour-stage/', '/liens/'];
+const routes = ['/', '/initiations/', '/club/', '/stages/', '/veloecole/', '/faq/', '/confidentialite/', '/app-stage/', '/retour-stage/', '/liens/'];
 const assets = new Set();
 const normalize = html => html.replace(/\r\n/g, '\n').replace(/charset="utf-8"/gi, 'charset="utf-8"');
 const revision = process.env.GITHUB_SHA || Date.now().toString();
@@ -28,7 +28,13 @@ for (const route of routes) {
   for (const match of actual.matchAll(/(?:src|href)="(\/(?:_astro|images|fonts)\/[^"#]+|\/[^/"?]+\.js(?:\?[^"#]*)?)"/g)) {
     assets.add(match[1].replaceAll('&amp;', '&'));
   }
+  if (route === '/initiations/') {
+    assert.ok(!actual.includes('noindex'), 'Initiations page excluded from search');
+    for (const match of actual.matchAll(/(?:src|poster|content)="(\/initiations\/[^"]+\.(?:jpg|webp|mp4))"/g)) assets.add(match[1]);
+    assets.add('/initiations/show-bmx-var.jpg');
+  }
   if (route === '/') {
+    assert.ok(actual.includes('href="/initiations/"'), 'Homepage animations link missing');
     const shopLinks = [...expected.matchAll(/href="(https:\/\/www\.helloasso\.com\/associations\/wild-bike\/boutiques\/[^\"]+)"/g)];
     assert.ok(shopLinks.length >= 2, 'Homepage shop links missing');
     const redirect = await fetch(`${origin}/boutique/?deploy-check=${revision}`, { redirect: 'manual', signal: AbortSignal.timeout(30000) });
