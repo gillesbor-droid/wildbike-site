@@ -42,7 +42,7 @@ try {
   ssh(`php -l '${remotePath}'`);
   // WebADC sometimes resets the connection before processing the purge.
   // Retry only that request; the workflow still checks every public URL.
-  const maxAttempts = 5;
+  const maxAttempts = 2;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
       const response = await fetch(`https://wildbike.fr/${filename}`, {
@@ -58,7 +58,19 @@ try {
     } catch (error) {
       if (!['ECONNRESET', 'UND_ERR_SOCKET'].includes(error.cause?.code)) throw error;
       console.warn(`WebADC disconnected (${attempt}/${maxAttempts})`);
-      if (attempt < maxAttempts) await delay(1000 * attempt);
+      if (attempt < maxAttempts) {
+        await delay(1000);
+        continue;
+      }
+      // Try the same public HTTPS endpoint from the hosting account.
+      // Keep the temporary authorization header out of process arguments.
+      const result = ssh(
+        `curl -q -fsS --max-time 25 -X POST -H @- 'https://wildbike.fr/${filename}' || true`,
+        `Authorization: Bearer ${token}\n`,
+      );
+      console.log(result.trim() === 'purged'
+        ? 'WebADC purge acknowledged from hosting account'
+        : 'No purge acknowledgement; verify public pages');
     }
   }
 } finally {
