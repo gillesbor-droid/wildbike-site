@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { setTimeout as delay } from 'node:timers/promises';
 
 const host = process.env.REMOTE_HOST;
 const user = process.env.REMOTE_USER;
@@ -39,21 +40,27 @@ echo 'purged';
 try {
   ssh(`umask 077; cat > '${remotePath}' && chmod 644 '${remotePath}'`, php);
   ssh(`php -l '${remotePath}'`);
-  const response = await fetch(`https://wildbike.fr/${filename}`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${token}` },
-    redirect: 'error',
-    signal: AbortSignal.timeout(30000),
-  });
-  assert.equal(response.status, 200, `WebADC purge: HTTP ${response.status}`);
-  assert.equal((await response.text()).trim(), 'purged', 'Unexpected WebADC purge response');
-  console.log('OK WebADC static and WordPress cache purge requested');
-} catch (error) {
-  if (error.cause?.code !== 'ECONNRESET') throw error;
-  // WebADC can close the active TLS connection while processing the purge.
-  // This is not proof of success: the next workflow step must still compare
-  // every public page and the sitemap against the build, without cache busting.
-  console.warn('WebADC closed the connection; purge outcome must be confirmed by production verification');
+  // WebADC sometimes resets the connection before processing the purge.
+  // Retry only that request; the workflow still checks every public URL.
+  const maxAttempts = 5;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const response = await fetch(`https://wildbike.fr/${filename}`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+        redirect: 'error',
+        signal: AbortSignal.timeout(30000),
+      });
+      assert.equal(response.status, 200, `WebADC purge: HTTP ${response.status}`);
+      assert.equal((await response.text()).trim(), 'purged', 'Unexpected WebADC purge response');
+      console.log('OK WebADC static and WordPress cache purge requested');
+      break;
+    } catch (error) {
+      if (!['ECONNRESET', 'UND_ERR_SOCKET'].includes(error.cause?.code)) throw error;
+      console.warn(`WebADC disconnected (${attempt}/${maxAttempts})`);
+      if (attempt < maxAttempts) await delay(1000 * attempt);
+    }
+  }
 } finally {
   ssh(`rm -f -- '${remotePath}'`);
 }
