@@ -11,7 +11,7 @@ const visual = (src: string, position = 'center', scale = 1) => ({ src, position
 
 const stageImages = {
   hero: thumbnail('JNNDjmnYBlE'),
-  formatBmxNiveau1: visual(thumbnail('V4fuo3SiJBU')),
+  formatBmxNiveau1: visual('/images/stage-bmx-niveau-1-fevrier.webp', '76% 82%'),
   formatVtt: visual('/images/stages-vtt.jpg', 'center 42%', 1.3),
   formatBmxNiveau2: visual(thumbnail('lLm24SQ0_OM')),
   formatAdventure: visual(thumbnail('abVeGJ98rkM'), 'center 44%', 1.7),
@@ -19,9 +19,8 @@ const stageImages = {
   octoberVtt: visual(thumbnail('lJF6l3jcok4'), 'center 48%', 1.9),
   octoberBmxNiveau2: visual(thumbnail('C8eh1jEEr0E', 'hqdefault'), '38% 35%', 1.55),
   roadTrip: visual(thumbnail('bRntcQCttnQ'), 'center 42%', 1.7),
-  decemberBmx: visual(thumbnail('0kX6ciVCMHs'), 'center 45%', 1.8),
   decemberVtt: visual('/images/stages-bmx-sourire.jpg', 'center 42%', 1.55),
-  winterBmxOne: visual(thumbnail('3L7iUjz4Z1E'), 'center 45%', 1.8),
+  winterBmxOne: visual('/images/stage-bmx-adventure-fevrier.webp', '62% 48%'),
   winterBmxTwo: visual(thumbnail('h3r1iKzrMmI'), 'center 45%', 1.8),
   aprilBmxNiveau1: visual(thumbnail('qUronAMYsMY', 'hqdefault'), '65% 30%', 1.5),
   aprilVtt: visual('/images/stages-bmx-niveau-2.jpg', 'center 42%', 1.55),
@@ -38,7 +37,7 @@ const formats = [
     detail: 'Débutants dès 5 ans',
     href: '#bmx-niveau-1',
     image: stageImages.formatBmxNiveau1,
-    alt: 'Jeune rider Wild Bike souriant sur son BMX',
+    alt: 'Un enfant casqué regarde un jeune rider sauter sur son BMX rouge',
   },
   {
     num: '02',
@@ -94,8 +93,8 @@ const periods = [
         location: 'La Beaucaire, Toulon',
         audience: 'Dès 5 ans · 12 places',
         text: 'Découvrir les courbes du skatepark. Savoir pédaler et freiner seul. Location BMX et protections : 10 €.',
-        image: stageImages.decemberBmx,
-        alt: 'Rider Wild Bike qui prend un virage au skatepark',
+        image: stageImages.formatBmxNiveau1,
+        alt: 'Un jeune rider en BMX rouge franchit une bosse au skatepark',
         registrationUrl:
           'https://www.helloasso.com/associations/wild-bike/evenements/stage-bmx-niveau-1-22-fevrier-2027',
         registrationOpen: true,
@@ -131,7 +130,7 @@ const periods = [
         audience: '7 places · niveau requis',
         text: 'Marseille : BMX et Fort Boyard Aventures, transport inclus. Dès 7 ans pour les adhérents et anciens stagiaires, 8 ans pour les nouveaux après validation.',
         image: stageImages.winterBmxOne,
-        alt: 'Jeune rider Wild Bike sur un BMX jaune',
+        alt: 'Un jeune rider en casque intégral écarte les bras en plein saut au skatepark',
         registrationUrl:
           'https://www.helloasso.com/associations/wild-bike/evenements/bike-adventure-mardi-23-fevrier-2027',
         registrationOpen: true,
