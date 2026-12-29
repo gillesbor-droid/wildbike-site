@@ -71,97 +71,71 @@ const formats = [
 
 const formatAnchorByStage: Record<string, string> = {
   'BMX NIVEAU 1': 'bmx-niveau-1',
-  'MISSION FLOW VTT': 'vtt-freestyle',
+  'STAGE VTT': 'vtt-freestyle',
   'BMX NIVEAU 2': 'bmx-niveau-2',
-  'BMX MARSEILLE FREESTYLE QUEST': 'aventure-bootcamp',
+  'BIKE ADVENTURE BMX': 'aventure-bootcamp',
 };
 
-// Les inscriptions HelloAsso sont ouvertes manuellement deux mois avant le premier jour du stage.
+// Activer les inscriptions après contrôle de la billetterie publique.
 const periods = [
   {
-    label: 'VACANCES DE NOËL',
-    dates: '22 DÉC. 2026',
-    intro: 'Une journée VTT à Carcès.',
+    label: "VACANCES D'HIVER",
+    dates: '22 & 23 FÉV. 2027',
+    intro: 'Deux séances indépendantes le lundi, puis une journée à Marseille le mardi.',
     stages: [
       {
-        title: 'BMX MARSEILLE FREESTYLE QUEST',
+        title: 'BMX NIVEAU 1',
         type: 'BMX',
-        dates: '21 DÉC.',
-        startDate: '2026-12-21T08:30:00+01:00',
-        endDate: '2026-12-21T16:30:00+01:00',
-        hours: '8h30 - 16h30',
-        price: '99,50 €',
-        location: 'Départ Ollioules',
-        audience: 'Dès 8 ans · 7 places',
-        text: 'Une journée à Marseille entre progression au skatepark du Prado et défis Fort Boyard en équipe.',
+        dates: '22 FÉV.',
+        startDate: '2027-02-22T10:00:00+01:00',
+        endDate: '2027-02-22T12:00:00+01:00',
+        hours: '10h - 12h',
+        price: '29 €',
+        location: 'La Beaucaire, Toulon',
+        audience: 'Dès 5 ans · 12 places',
+        text: 'Découvrir les courbes du skatepark. Savoir pédaler et freiner seul. Location BMX et protections : 10 €.',
         image: stageImages.decemberBmx,
         alt: 'Rider Wild Bike qui prend un virage au skatepark',
         registrationUrl:
-          'https://www.helloasso.com/associations/wild-bike/evenements/bike-adventure-lundi-21-decembre-2026',
-        registrationOpen: false,
-        registrationClosedLabel: 'STAGE ANNULÉ',
-        registrationOpensOn: '21 OCT. 2026',
-      },
-      {
-        title: 'MISSION FLOW VTT',
-        type: 'VTT',
-        dates: '22 DÉC.',
-        startDate: '2026-12-22T08:30:00+01:00',
-        endDate: '2026-12-22T16:30:00+01:00',
-        hours: '8h30 - 16h30',
-        price: '69 €',
-        location: 'Départ Ollioules',
-        audience: 'Dès 8 ans · 7 places',
-        text: 'Une journée VTT Dirt à Carcès pour lire le terrain, travailler les bosses et trouver le flow.',
-        image: stageImages.decemberVtt,
-        alt: 'Groupe de jeunes riders Wild Bike avec leurs vélos',
-        registrationUrl:
-          'https://www.helloasso.com/associations/wild-bike/evenements/bike-adventure-mardi-22-decembre-2026',
+          'https://www.helloasso.com/associations/wild-bike/evenements/stage-bmx-niveau-1-22-fevrier-2027',
         registrationOpen: true,
-        registrationOpensOn: '22 OCT. 2026',
+        registrationOpensOn: null,
       },
-    ],
-  },
-  {
-    label: "VACANCES D'HIVER",
-    dates: '23 & 25 FÉV. 2027',
-    intro: 'Deux journées BMX pensées pour ceux qui veulent aller plus loin.',
-    stages: [
       {
-        title: 'BIKE ADVENTURE',
+        title: 'STAGE VTT',
+        type: 'VTT',
+        dates: '22 FÉV.',
+        startDate: '2027-02-22T14:00:00+01:00',
+        endDate: '2027-02-22T16:00:00+01:00',
+        hours: '14h - 16h',
+        price: '29 €',
+        location: 'Janas, La Seyne',
+        audience: '12 places',
+        text: 'Apprendre à freiner et franchir les bosses en forêt. VTT personnel et casque obligatoires.',
+        image: stageImages.formatVtt,
+        alt: 'Jeune rider Wild Bike en VTT',
+        registrationUrl:
+          'https://www.helloasso.com/associations/wild-bike/evenements/stage-vtt-22-fevrier-2027',
+        registrationOpen: true,
+        registrationOpensOn: null,
+      },
+      {
+        title: 'BIKE ADVENTURE BMX',
         type: 'BMX',
         dates: '23 FÉV.',
-        startDate: '2027-02-23T08:00:00+01:00',
+        startDate: '2027-02-23T08:30:00+01:00',
         endDate: '2027-02-23T16:30:00+01:00',
-        hours: '8h - 16h30',
-        price: '72,80 €',
+        hours: '8h30 - 16h30',
+        price: '99,50 €',
         location: 'Départ Ollioules',
-        audience: 'Dès 8 ans, bases BMX',
-        text: 'Une journée de ride, de défis et de progression hors du quotidien.',
+        audience: '7 places · niveau requis',
+        text: 'Marseille : BMX et Fort Boyard Aventures, transport inclus. Dès 7 ans pour les adhérents et anciens stagiaires, 8 ans pour les nouveaux après validation.',
         image: stageImages.winterBmxOne,
         alt: 'Jeune rider Wild Bike sur un BMX jaune',
         registrationUrl:
           'https://www.helloasso.com/associations/wild-bike/evenements/bike-adventure-mardi-23-fevrier-2027',
-        registrationOpen: false,
-        registrationOpensOn: '23 DÉC. 2026',
-      },
-      {
-        title: 'BIKE ADVENTURE',
-        type: 'BMX',
-        dates: '25 FÉV.',
-        startDate: '2027-02-25T08:00:00+01:00',
-        endDate: '2027-02-25T16:30:00+01:00',
-        hours: '8h - 16h30',
-        price: '72,80 €',
-        location: 'Départ Ollioules',
-        audience: 'Dès 8 ans, bases BMX',
-        text: 'Une deuxième date pour rider, se dépasser et repartir avec de vrais souvenirs.',
-        image: stageImages.winterBmxTwo,
-        alt: 'Jeune rider Wild Bike dans un skatepark couvert',
-        registrationUrl:
-          'https://www.helloasso.com/associations/wild-bike/evenements/bike-adventure-jeudi-25-fevrier-2027',
-        registrationOpen: false,
-        registrationOpensOn: '25 DÉC. 2026',
+        registrationOpen: true,
+        registrationOpensOn: null,
       },
     ],
   },
@@ -191,6 +165,7 @@ const periods = [
       },
       {
         title: 'STAGE VTT',
+        anchor: 'vtt-printemps-2027',
         type: 'VTT',
         dates: '19 & 20 AVR.',
         startDate: '2027-04-19T14:00:00+02:00',
@@ -261,9 +236,7 @@ const eventSchema = {
       startDate: stage.startDate,
       endDate: stage.endDate,
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-      eventStatus: stage.registrationClosedLabel
-        ? 'https://schema.org/EventCancelled'
-        : 'https://schema.org/EventScheduled',
+      eventStatus: 'https://schema.org/EventScheduled',
       image: localImageUrl(stage.image.src),
       location: {
         '@type': 'Place',
@@ -278,7 +251,7 @@ const eventSchema = {
       organizer: {
         '@id': new URL('/#organization', Astro.site).href,
       },
-      ...(stage.registrationClosedLabel
+      ...(!stage.registrationOpen
         ? {}
         : {
             offers: {
@@ -286,9 +259,6 @@ const eventSchema = {
               url: stage.registrationUrl,
               price: stage.price.replace(' €', '').replace(',', '.'),
               priceCurrency: 'EUR',
-              availability: stage.registrationOpen
-                ? 'https://schema.org/InStock'
-                : 'https://schema.org/PreOrder',
             },
           }),
     })),
@@ -347,11 +317,11 @@ const eventSchema = {
 
         <div class="mt-16 grid max-w-3xl grid-cols-3 border-t border-white/25 pt-6 fade-up" style="animation-delay: 400ms;">
           <div class="border-r border-white/20 pr-4">
-            <strong class="font-display block text-3xl text-edit-teal md:text-4xl">8</strong>
+            <strong class="font-display block text-3xl text-edit-teal md:text-4xl">{periods.flatMap(p => p.stages).length}</strong>
             <span class="mt-1 block text-[10px] font-medium uppercase tracking-wider text-white/60">Prochains rendez-vous</span>
           </div>
           <div class="border-r border-white/20 px-4">
-            <strong class="font-display block text-3xl text-edit-teal md:text-4xl">DÉC. &gt; AVR.</strong>
+            <strong class="font-display block text-3xl text-edit-teal md:text-4xl">FÉV. &gt; AVR.</strong>
             <span class="mt-1 block text-[10px] font-medium uppercase tracking-wider text-white/60">Calendrier 2026 / 2027</span>
           </div>
           <div class="pl-4">
@@ -445,9 +415,6 @@ const eventSchema = {
                             id={stage.anchor ?? formatAnchorByStage[stage.title]}
                           class="group relative isolate scroll-mt-36 flex min-h-[26rem] flex-col overflow-hidden border border-black/15 bg-black p-6 text-white transition-colors hover:border-edit-teal fade-up"
                         >
-                          {stage.anchor === 'bmx-niveau-1-printemps-2027' && (
-                            <span id="bmx-niveau-1" class="absolute top-0 scroll-mt-36" aria-hidden="true"></span>
-                          )}
                           <OptimizedImage
                             src={stage.image.src}
                             alt={stage.alt}
@@ -497,11 +464,6 @@ const eventSchema = {
                                     RÉSERVER SUR HELLOASSO
                                     <iconify-icon icon="solar:arrow-right-linear" width="15"></iconify-icon>
                                   </a>
-                                ) : stage.registrationClosedLabel ? (
-                                  <span class="inline-flex items-center gap-2 font-display text-[10px] tracking-widest text-white/65">
-                                    <span class="h-2 w-2 bg-white/45"></span>
-                                    {stage.registrationClosedLabel}
-                                  </span>
                                 ) : (
                                   <span class="inline-flex items-center gap-2 font-display text-[10px] tracking-widest text-white/65">
                                     <span class="h-2 w-2 bg-edit-teal"></span>
