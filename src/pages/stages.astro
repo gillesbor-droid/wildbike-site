@@ -79,8 +79,8 @@ const formatAnchorByStage: Record<string, string> = {
 const periods = [
   {
     label: "VACANCES D'HIVER",
-    dates: '22 & 23 FÉV. 2027',
-    intro: 'Deux séances indépendantes le lundi, puis une journée à Marseille le mardi.',
+    dates: '22, 23 & 25 FÉV. 2027',
+    intro: 'Deux séances indépendantes le lundi, une journée BMX à Marseille le mardi et une aventure VTT le jeudi.',
     stages: [
       {
         title: 'BMX NIVEAU 1',
@@ -134,6 +134,25 @@ const periods = [
         registrationUrl:
           'https://www.helloasso.com/associations/wild-bike/evenements/bike-adventure-mardi-23-fevrier-2027',
         registrationOpen: true,
+        registrationOpensOn: null,
+      },
+      {
+        title: 'BIKE ADVENTURE VTT',
+        anchor: 'bike-adventure-vtt',
+        type: 'VTT',
+        dates: '25 FÉV.',
+        startDate: '2027-02-25T08:30:00+01:00',
+        endDate: '2027-02-25T16:30:00+01:00',
+        hours: '8h30 - 16h30',
+        price: '69 €',
+        location: 'Départ Ollioules',
+        audience: '7 places · VTT personnel',
+        text: 'Les bosses endiablées ! Bosses et rando à La Maunière (Hyères), puis premiers sauts à Collobrières. Chacun à son rythme, sans saut obligatoire. Transport inclus.',
+        image: visual('/images/vtt-foret-enfant.jpg', '75% 30%'),
+        alt: 'Deux jeunes vététistes casqués sur un sentier en forêt',
+        registrationUrl:
+          'https://www.helloasso.com/associations/wild-bike/evenements/bike-adventure-jeudi-25-fevrier-2027',
+        registrationOpen: false,
         registrationOpensOn: null,
       },
     ],
@@ -466,7 +485,7 @@ const eventSchema = {
                                 ) : (
                                   <span class="inline-flex items-center gap-2 font-display text-[10px] tracking-widest text-white/65">
                                     <span class="h-2 w-2 bg-edit-teal"></span>
-                                    OUVERTURE LE {stage.registrationOpensOn}
+                                    {stage.registrationOpensOn ? `OUVERTURE LE ${stage.registrationOpensOn}` : 'INSCRIPTIONS À VENIR'}
                                   </span>
                                 )
                               }
